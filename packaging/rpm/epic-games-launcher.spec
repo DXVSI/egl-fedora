@@ -83,7 +83,9 @@ unsquashfs -q -no-xattrs -o "$offset" -d appdir %{SOURCE0} \
   usr/lib/libEOSSDK-Linux-Shipping.so \
   usr/lib/%{appname} \
   usr/share/icons
-if ! grep -aqF "EpicGamesLauncher/%{epic_version}+g%{epic_gitrev}" appdir/usr/bin/EpicGamesLauncher; then
+# С 0.132.0 строка "EpicGamesLauncher/<версия>" собирается при запуске, в бинарнике
+# остаётся только "<версия>+g<коммит>".
+if ! grep -aqF "%{epic_version}+g%{epic_gitrev}" appdir/usr/bin/EpicGamesLauncher; then
   echo "Версия в AppImage не совпадает с %{epic_version}+g%{epic_gitrev}" >&2
   exit 1
 fi
